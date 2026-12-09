@@ -81,7 +81,7 @@ def correct_va_component(ua_file_path, va_wrong_file_path, geo_em_path, xoffset,
 
     # Fill 2D variables with 3rd dimension, to fit the shapes of ua and va_wrong
     sinalpha = np.broadcast_to(sinalpha, va_wrong.shape)
-    cosalpha = np.broadcast_to(sinalpha, va_wrong.shape)
+    cosalpha = np.broadcast_to(cosalpha, va_wrong.shape)
 
     # Compute corrected components
     denom = sinalpha + cosalpha
