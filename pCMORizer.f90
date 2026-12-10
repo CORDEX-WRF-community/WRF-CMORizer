@@ -235,6 +235,7 @@ INTEGER :: varid, x_varid, lon_varid, lat_varid, rlon_varid, rlat_varid, hgt_var
 INTEGER :: ncid_in, ndims_in, nvars_in, ngatts_in, unlimdimid_in
 INTEGER :: InVarIdRec, InDimLenRec 
 INTEGER :: nvar_nml 
+INTEGER :: sp_pos
 
 ! n of lowest vertical levels to calculate wind speed at heights > 10m, to avoid loading complete set of levels
 INTEGER, PARAMETER :: nz_lowest = 10
@@ -242,7 +243,7 @@ INTEGER, PARAMETER :: nz_lowest = 10
 CHARACTER (LEN=NF90_MAX_NAME) :: InDimNameRec 
 CHARACTER (LEN=50) :: fl_filter
 CHARACTER (LEN=19), DIMENSION(:), ALLOCATABLE :: InVarDataRec
-
+CHARACTER (LEN=300) :: activity_id_drs
 !-------------------------------------------------------------------------------
 ! data
 REAL :: &
@@ -1191,8 +1192,19 @@ fnNMLvar(1) = "runctrl.vars.nml"
 
             ! /hpc/shared/int/eva/ramod_WRF_CRPGL/WRFrv021rXXrcc3CpCdx/postpro/
             ! EUR-44/CRPGL/ECMWF-ERAINT/evaluation/r1i1p1/CRPGL-WRFARW331/v1
+
+            ! activity_id may hold several space separated entries, e.g. "FPS-URB-RCC CPRCM".
+            ! The global attribute keeps the full string, but the DRS (directory structure)
+            ! uses only the first entry, e.g. "FPS-URB-RCC"
+            ! (see https://github.com/WCRP-CORDEX/archive-specifications/issues/45)
+            activity_id_drs = ADJUSTL(activity_id)
+            sp_pos = INDEX(TRIM(activity_id_drs), " ")
+            IF ( sp_pos > 0 ) activity_id_drs = activity_id_drs(1:sp_pos-1)
+            PRINT *, "activity_id (global attribute) = ", TRIM(activity_id)
+            PRINT *, "activity_id (DRS path)         = ", TRIM(activity_id_drs)
+
             pn_out = TRIM(project_id)                   // "/" // &
-                     TRIM(activity_id)                 	// "/" // &
+                     TRIM(activity_id_drs)              // "/" // &
                      TRIM(domain_id)                  	// "/" // &
                      TRIM(institution_id)              	// "/" // &
                      TRIM(driving_source_id)        	// "/" // &
