@@ -3519,11 +3519,11 @@ fnNMLvar(1) = "runctrl.vars.nml"
             IF (calc) THEN
   
               IF ( bucket_mm > 0. ) THEN 
-                data_in(:,:) = (((rainnc_in(:,:,2)+i_rainnc_in(:,:,2)*bucket_mm) + &
-                                 (rainc_in(:,:,2)+i_rainc_in(:,:,2)*bucket_mm  )) - &
-                                ((rainnc_in(:,:,1)+i_rainnc_in(:,:,1)*bucket_mm) + &
-                                 (rainc_in(:,:,1)+i_rainc_in(:,:,1)*bucket_mm  ))) / &
-                               (dtHours*3600.) 
+                data_in(:,:) = ( ( REAL(rainnc_in(:,:,2),8) - REAL(rainnc_in(:,:,1),8) ) + &
+                                 ( REAL(rainc_in(:,:,2),8)  - REAL(rainc_in(:,:,1),8)  ) + &
+                                 ( REAL(i_rainnc_in(:,:,2) - i_rainnc_in(:,:,1),8) + &
+                                   REAL(i_rainc_in(:,:,2)  - i_rainc_in(:,:,1),8) ) * &
+                                 REAL(bucket_mm,8) ) / (dtHours*3600._8)
               ELSE
                 data_in(:,:) = ( ( rainnc_in(:,:,2) + rainc_in(:,:,2) ) - &
                                  ( rainnc_in(:,:,1) + rainc_in(:,:,1) ) ) / &
@@ -3542,9 +3542,9 @@ fnNMLvar(1) = "runctrl.vars.nml"
           IF (var_cmip(ivar) == "prc") THEN
             IF (calc) THEN
               IF ( bucket_mm > 0. ) THEN              
-                data_in(:,:) = ( ( rainc_in(:,:,2)+i_rainc_in(:,:,2)*bucket_mm ) - &
-                                 ( rainc_in(:,:,1)+i_rainc_in(:,:,1)*bucket_mm ) ) / &
-                                 (dtHours*3600.) 
+                data_in(:,:) = ( ( REAL(rainc_in(:,:,2),8) - REAL(rainc_in(:,:,1),8) ) + &
+                                 REAL(i_rainc_in(:,:,2) - i_rainc_in(:,:,1),8) * &
+                                 REAL(bucket_mm,8) ) / (dtHours*3600._8)
               ELSE
                 data_in(:,:) = ( rainc_in(:,:,2) - rainc_in(:,:,1) ) / &
                                (dtHours*3600.) 
@@ -3685,9 +3685,9 @@ fnNMLvar(1) = "runctrl.vars.nml"
 
               IF ( bucket_J > 0. ) THEN
 
-                data_in(:,:) = ( ( rad_in(:,:,2) + ( i_rad_in(:,:,2) * bucket_J ) ) - &
-                               ( rad_in(:,:,1) + ( i_rad_in(:,:,1) * bucket_J ) ) ) / &
-                               (dtHours*3600.)               
+                data_in(:,:) = ( ( REAL(rad_in(:,:,2),8) - REAL(rad_in(:,:,1),8) ) + &
+                                 REAL(i_rad_in(:,:,2) - i_rad_in(:,:,1),8) * &
+                                 REAL(bucket_J,8) ) / (dtHours*3600._8)
               ELSE
                 data_in(:,:) = (rad_in(:,:,2) - rad_in(:,:,1)) / (dtHours*3600.)
               END IF
