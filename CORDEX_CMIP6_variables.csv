@@ -103,7 +103,7 @@ prhmax,-999,kg m-2 s-1,,Daily Maximum Hourly Precipitation Rate,precipitation_fl
 prsn,SNOWNC,kg m-2 s-1,a,Snowfall Flux,snowfall_flux,x,x,,,x,TIER 1
 mrros,RUNSF,kg m-2 s-1,a,Surface Runoff,surface_runoff_flux,x,x,x,,x,TIER 1
 mrro,-999,kg m-2 s-1,a,Total Runoff,runoff_flux,x,x,x,,x,TIER 1
-snm,ACSNOWM,kg m-2 s-1,a,Surface Snow Melt,surface_snow_melt_flux,x,x,x,,x,TIER 1
+snm,ACSNOM,kg m-2 s-1,a,Surface Snow Melt,surface_snow_melt_flux,x,x,x,,x,TIER 1
 tauu,-999,Pa,a,Surface Downward Eastward Wind Stress,surface_downward_eastward_stress,x,x,,,x,TIER 1
 tauv,-999,Pa,a,Surface Downward Northward Wind Stress,surface_downward_northward_stress,x,x,,,x,TIER 1
 sfcWindmax,-999,m s-1,,Daily Maximum Near-Surface Wind Speed,wind_speed,x,x,,,,TIER 1
